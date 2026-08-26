@@ -21,8 +21,6 @@ export class StudentDashboardComponent {
     this.earnedCredits.update((c) => c + 3);
   }
 
-  selectedCourse = signal<Course | null>(null);
-
   availableCourses = signal<Course[]>([
     {
       id: 1,
@@ -53,6 +51,8 @@ export class StudentDashboardComponent {
       enrollmentCount: 15,
     },
   ]);
+
+  selectedCourse = signal<Course | null>(null);
 
   handleEnroll(course: Course) {
     this.selectedCourse.set(course);

@@ -1,4 +1,4 @@
-import { Component, input, output } from "@angular/core";
+import { Component, computed, input, output } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Course } from "../../models/course.model";
 
@@ -12,4 +12,7 @@ import { Course } from "../../models/course.model";
 export class CourseCardComponent {
   course = input.required<Course>();
   enrollClicked = output<Course>();
+  isFull = computed(
+    () => this.course().enrollmentCount >= this.course().maxCapacity,
+  );
 }
