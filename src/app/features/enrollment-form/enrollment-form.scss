@@ -1,0 +1,70 @@
+
+:host {
+	display: block;
+	max-width: 42rem;
+	margin: 2rem auto;
+	padding: 0 1.25rem;
+}
+
+h2,
+h3 {
+	color: #17324d;
+}
+
+form {
+	display: grid;
+	gap: 0.6rem;
+}
+
+input,
+textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.7rem;
+	border: 1px solid #9aaaba;
+	border-radius: 0.25rem;
+	font: inherit;
+}
+
+textarea {
+	min-height: 6rem;
+	resize: vertical;
+}
+
+button {
+	width: fit-content;
+	padding: 0.65rem 1rem;
+	border: 0;
+	border-radius: 0.25rem;
+	background: #176b87;
+	color: #fff;
+	cursor: pointer;
+	font: inherit;
+}
+
+button:disabled {
+	background: #71808a;
+	cursor: not-allowed;
+}
+
+.backup-row {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.backup-row input {
+	flex: 1;
+}
+
+.error {
+	color: #a4262c;
+	font-size: 0.9rem;
+}
+
+.success {
+	padding: 1rem;
+	border-left: 0.25rem solid #247a55;
+	background: #e8f5ed;
+	color: #174d35;
+}
