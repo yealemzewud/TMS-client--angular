@@ -1,8 +1,11 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
 
 import { Enrollment } from "../models/enrollment.model";
+
+type EnrollmentResponse = Enrollment[] | { items: Enrollment[] };
 
 @Injectable({ providedIn: "root" })
 export class EnrollmentService {
@@ -10,7 +13,9 @@ export class EnrollmentService {
   private baseUrl = "/api/enrollments";
 
   getAll(): Observable<Enrollment[]> {
-    return this.http.get<Enrollment[]>(this.baseUrl);
+    return this.http.get<EnrollmentResponse>(this.baseUrl).pipe(
+      map((response) => (Array.isArray(response) ? response : response.items)),
+    );
   }
 
   approve(id: string): Observable<void> {

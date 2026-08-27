@@ -4,6 +4,11 @@
     <span class="pending-count">{{ store.pendingCount() }} pending</span>
   </div>
 
+  <label class="filter-field">
+    <span>Filter enrollments</span>
+    <input type="search" (input)="applyFilter($event)" placeholder="Search student or course" />
+  </label>
+
   @if (store.isLoading()) {
     <p>Loading enrollments...</p>
   }
@@ -12,20 +17,40 @@
     <p class="error" role="alert">{{ error }}</p>
   }
 
-  @for (enrollment of store.entities(); track enrollment.id) {
-    <article class="enrollment-card">
-      <div>
-        <strong>{{ enrollment.studentName }}</strong>
-        <span>{{ enrollment.courseName }}</span>
-      </div>
-      <span class="status">{{ enrollment.status }}</span>
-      @if (enrollment.status === "Pending") {
-        <button type="button" (click)="onApprove(enrollment.id)">Approve</button>
-      }
-    </article>
-  } @empty {
-    @if (!store.isLoading()) {
-      <p>No enrollments found.</p>
-    }
-  }
+  <div class="table-wrapper">
+    <table mat-table [dataSource]="dataSource" matSort aria-label="Enrollment records">
+      <ng-container matColumnDef="student">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Student</th>
+        <td mat-cell *matCellDef="let enrollment">{{ enrollment.studentName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="course">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Course</th>
+        <td mat-cell *matCellDef="let enrollment">{{ enrollment.courseName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let enrollment"><span class="status">{{ enrollment.status }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="enrolledAt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+        <td mat-cell *matCellDef="let enrollment">{{ enrollment.enrolledAt | date: "mediumDate" }}</td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let enrollment">
+          @if (enrollment.status === "Pending") {
+            <button type="button" (click)="onApprove(enrollment.id)">Approve</button>
+          } @else {
+            <span class="no-action">No action</span>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="empty-cell" [attr.colspan]="displayedColumns.length">No matching enrollments found.</td>
+      </tr>
+    </table>
+  </div>
+  <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons aria-label="Enrollment pages" />
 </section>

@@ -1,0 +1,27 @@
+<main>
+  <header class="dashboard-header">
+    <p class="eyebrow">Instructor tools</p>
+    <h1>Instructor Command Center</h1>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <span class="kpi-value">{{ store.entities().length }}</span>
+        <span class="kpi-label">Total Enrollments</span>
+      </div>
+      <div class="kpi-card pending">
+        <span class="kpi-value">{{ store.pendingCount() }}</span>
+        <span class="kpi-label">Pending Approval</span>
+      </div>
+    </div>
+  </header>
+  <section class="chart-section" aria-label="Enrollment analytics">
+    @defer (on viewport; prefetch on idle) {
+      <tms-analytics-chart [data]="store.entities()" />
+    } @placeholder {
+      <div class="skeleton-chart">Scroll down to view analytics...</div>
+    } @loading (minimum 500ms) {
+      <div class="skeleton-chart">Downloading chart engine...</div>
+    } @error {
+      <p class="error">Failed to load chart. Check your connection.</p>
+    }
+  </section>
+</main>

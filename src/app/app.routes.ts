@@ -4,8 +4,8 @@ export const routes: Routes = [
   {
     path: "dashboard",
     loadComponent: () =>
-      import("./features/student-dashboard/student-dashboard.component").then(
-        (m) => m.StudentDashboardComponent,
+      import("./features/instructor-dashboard/instructor-dashboard.component").then(
+        (m) => m.InstructorDashboardComponent,
       ),
   },
   {
@@ -13,6 +13,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./features/course-detail/course-detail.component").then(
         (m) => m.CourseDetailComponent,
+      ),
+  },
+  {
+    path: "enrollments",
+    loadComponent: () =>
+      import("./features/enrollment-list/enrollment-list.component").then(
+        (m) => m.EnrollmentListComponent,
       ),
   },
   {

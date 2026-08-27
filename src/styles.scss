@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+	color: #19323c;
+	background: #edf2ef;
+	font-family: "DM Sans", "Trebuchet MS", sans-serif;
+	font-synthesis: none;
+	line-height: 1.5;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	margin: 0;
+	background: #edf2ef;
+}
+
+h1,
+h2,
+h3 {
+	font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+}
