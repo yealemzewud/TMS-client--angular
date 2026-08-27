@@ -1,6 +1,7 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { map } from "rxjs/operators";
+import { environment } from "../../environments/environment";
 import { Course, CourseDetail, PagedResponse } from "../models/course.model";
 
 type ApiCourse = Omit<Course, "maxCapacity"> & {
@@ -11,7 +12,7 @@ type ApiCourse = Omit<Course, "maxCapacity"> & {
 @Injectable({ providedIn: "root" })
 export class CourseService {
   private http = inject(HttpClient);
-  private baseUrl = "http://localhost:5058/api/courses";
+  private readonly baseUrl = `${environment.apiUrl}/courses`;
 
   getAll(page = 1, pageSize = 50) {
     return this.http

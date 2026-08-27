@@ -30,7 +30,7 @@ describe('CourseService', () => {
 
     const request = httpTesting.expectOne(
       (request) =>
-        request.url === 'http://localhost:5058/api/courses' &&
+        request.url === '/api/v1/courses' &&
         request.params.get('page') === '2' &&
         request.params.get('pageSize') === '10',
     );
@@ -62,7 +62,7 @@ describe('CourseService', () => {
       service.getById('7').subscribe({ next: resolve, error: reject });
     });
 
-    const request = httpTesting.expectOne('http://localhost:5058/api/courses/7');
+    const request = httpTesting.expectOne('/api/v1/courses/7');
     request.flush({
       id: 7,
       code: 'CSE-700',

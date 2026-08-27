@@ -3,6 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 
+import { environment } from "../../environments/environment";
 import { Enrollment } from "../models/enrollment.model";
 
 type EnrollmentResponse = Enrollment[] | { items: Enrollment[] };
@@ -10,7 +11,7 @@ type EnrollmentResponse = Enrollment[] | { items: Enrollment[] };
 @Injectable({ providedIn: "root" })
 export class EnrollmentService {
   private http = inject(HttpClient);
-  private baseUrl = "/api/enrollments";
+  private readonly baseUrl = `${environment.apiUrl}/enrollments`;
 
   getAll(): Observable<Enrollment[]> {
     return this.http.get<EnrollmentResponse>(this.baseUrl).pipe(

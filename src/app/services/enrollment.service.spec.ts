@@ -41,7 +41,7 @@ describe("EnrollmentService", () => {
       expect(result).toEqual(enrollments);
     });
 
-    const request = httpTesting.expectOne("/api/enrollments");
+    const request = httpTesting.expectOne("/api/v1/enrollments");
     expect(request.request.method).toBe("GET");
     request.flush(enrollments);
   });
@@ -49,7 +49,7 @@ describe("EnrollmentService", () => {
   it("approves an enrollment by ID", () => {
     service.approve("enrollment-1").subscribe();
 
-    const request = httpTesting.expectOne("/api/enrollments/enrollment-1/approve");
+    const request = httpTesting.expectOne("/api/v1/enrollments/enrollment-1/approve");
     expect(request.request.method).toBe("POST");
     expect(request.request.body).toEqual({});
     request.flush(null);
