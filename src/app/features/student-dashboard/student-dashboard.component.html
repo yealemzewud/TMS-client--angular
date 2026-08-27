@@ -8,6 +8,13 @@
   <a routerLink="/enroll">Open Enrollment Form</a>
 </div>
 
+<section class="summary" aria-labelledby="enrollment-summary-title">
+  <h2 id="enrollment-summary-title">Dashboard Summary</h2>
+  <p><strong>{{ enrollmentStore.pendingCount() }}</strong> Pending Enrollments</p>
+</section>
+
+<tms-enrollment-list />
+
 <h2>Course Catalog</h2>
 @if (coursesResource.isLoading()) {
   <div class="spinner">Fetching courses from the server...</div>

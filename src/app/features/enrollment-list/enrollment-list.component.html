@@ -1,0 +1,31 @@
+<section aria-labelledby="enrollment-list-title">
+  <div class="heading-row">
+    <h2 id="enrollment-list-title">Enrollment List</h2>
+    <span class="pending-count">{{ store.pendingCount() }} pending</span>
+  </div>
+
+  @if (store.isLoading()) {
+    <p>Loading enrollments...</p>
+  }
+
+  @if (store.error(); as error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+
+  @for (enrollment of store.entities(); track enrollment.id) {
+    <article class="enrollment-card">
+      <div>
+        <strong>{{ enrollment.studentName }}</strong>
+        <span>{{ enrollment.courseName }}</span>
+      </div>
+      <span class="status">{{ enrollment.status }}</span>
+      @if (enrollment.status === "Pending") {
+        <button type="button" (click)="onApprove(enrollment.id)">Approve</button>
+      }
+    </article>
+  } @empty {
+    @if (!store.isLoading()) {
+      <p>No enrollments found.</p>
+    }
+  }
+</section>

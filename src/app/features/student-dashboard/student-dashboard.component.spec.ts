@@ -65,6 +65,7 @@ describe('StudentDashboardComponent', () => {
           },
         ],
       });
+    httpTesting.expectOne('/api/enrollments').flush([]);
     await fixture.whenStable();
   });
 
@@ -76,6 +77,7 @@ describe('StudentDashboardComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelectorAll('tms-course-card').length).toBe(4);
+    expect(component.enrollmentStore.pendingCount()).toBe(0);
     expect(
       (fixture.nativeElement.querySelectorAll('tms-course-card button')[1] as HTMLButtonElement)
         .disabled,
@@ -91,6 +93,28 @@ describe('StudentDashboardComponent', () => {
     expect(fixture.nativeElement.querySelector('.selection-hint')?.textContent).toContain(
       'Advanced Java Services',
     );
+  });
+
+  it('updates the shared pending summary when an enrollment is approved', () => {
+    const enrollment = {
+      id: 'enrollment-1',
+      studentId: 1001,
+      studentName: 'Liya Kebede',
+      courseId: 1,
+      courseName: 'Angular UI Lab',
+      status: 'Pending' as const,
+      enrolledAt: '2026-08-26T09:00:00Z',
+    };
+    component.enrollmentStore.loadEnrollments();
+    httpTesting.expectOne('/api/enrollments').flush([enrollment]);
+    fixture.detectChanges();
+
+    expect(component.enrollmentStore.pendingCount()).toBe(1);
+    component.enrollmentStore.approveEnrollment(enrollment.id);
+    expect(component.enrollmentStore.pendingCount()).toBe(0);
+
+    const approval = httpTesting.expectOne('/api/enrollments/enrollment-1/approve');
+    approval.flush(null);
   });
 
 });

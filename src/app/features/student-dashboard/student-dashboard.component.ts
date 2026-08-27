@@ -4,16 +4,19 @@ import { RouterLink } from "@angular/router";
 import { CourseCardComponent } from "../../ui/course-card/course-card.component";
 import { Course } from "../../models/course.model";
 import { CourseService } from "../../services/course.service";
+import { EnrollmentStore } from "../../store/enrollment.store";
+import { EnrollmentListComponent } from "../enrollment-list/enrollment-list.component";
 
 @Component({
   selector: "app-student-dashboard",
   standalone: true,
-  imports: [CourseCardComponent, RouterLink],
+  imports: [CourseCardComponent, EnrollmentListComponent, RouterLink],
   templateUrl: "./student-dashboard.component.html",
   styleUrl: "./student-dashboard.component.scss",
 })
 export class StudentDashboardComponent {
   private api = inject(CourseService);
+  readonly enrollmentStore = inject(EnrollmentStore);
 
   studentName = signal("Liya Kebede");
   earnedCredits = signal(45);
