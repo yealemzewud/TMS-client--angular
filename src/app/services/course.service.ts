@@ -9,6 +9,8 @@ type ApiCourse = Omit<Course, "maxCapacity"> & {
   maxCapacity?: number;
 };
 
+type CourseListResponse = PagedResponse<ApiCourse> | { data: ApiCourse[] };
+
 @Injectable({ providedIn: "root" })
 export class CourseService {
   private http = inject(HttpClient);
@@ -16,10 +18,15 @@ export class CourseService {
 
   getAll(page = 1, pageSize = 50) {
     return this.http
-      .get<PagedResponse<ApiCourse>>(this.baseUrl, {
+      .get<CourseListResponse>(this.baseUrl, {
         params: { page: page.toString(), pageSize: pageSize.toString() },
       })
-      .pipe(map((p) => p.items.map((course) => this.normalizeCourse(course))));
+      .pipe(
+        map((response) => {
+          const rows = "data" in response ? response.data : response.items;
+          return rows.map((course) => this.normalizeCourse(course));
+        }),
+      );
   }
 
   getById(id: string) {

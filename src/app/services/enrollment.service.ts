@@ -1,25 +1,53 @@
-import { HttpClient } from "@angular/common/http";
-import { inject, Injectable } from "@angular/core";
-import { Observable } from "rxjs";
-import { map } from "rxjs/operators";
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+import { Enrollment } from '../models/enrollment.model';
 
-import { environment } from "../../environments/environment";
-import { Enrollment } from "../models/enrollment.model";
+type EnrollmentListResponse =
+  | Enrollment[]
+  | {
+      entities?: unknown;
+      items?: unknown;
+      data?: unknown;
+      value?: unknown;
+      $values?: unknown;
+    };
 
-type EnrollmentResponse = Enrollment[] | { items: Enrollment[] };
-
-@Injectable({ providedIn: "root" })
+@Injectable({
+  providedIn: 'root'
+})
 export class EnrollmentService {
   private http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}/enrollments`;
+  private baseUrl = 'http://localhost:5058/api/v2/enrollments';
 
   getAll(): Observable<Enrollment[]> {
-    return this.http.get<EnrollmentResponse>(this.baseUrl).pipe(
-      map((response) => (Array.isArray(response) ? response : response.items)),
-    );
+    return this.http
+      .get<EnrollmentListResponse>(this.baseUrl)
+      .pipe(
+        map((response) =>
+          this.toEnrollmentArray(response)
+        )
+      );
   }
 
   approve(id: string): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${id}/approve`, {});
   }
+
+  private toEnrollmentArray(response: EnrollmentListResponse): Enrollment[] {
+    if (Array.isArray(response)) {
+      return response;
+    }
+
+    const candidates = [
+      response.entities,
+      response.items,
+      response.data,
+      response.value,
+      response.$values
+    ];
+
+    return candidates.find(Array.isArray) ?? [];
+  }
+  
 }
