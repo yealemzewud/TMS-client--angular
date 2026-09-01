@@ -18,23 +18,27 @@ type EnrollmentListResponse =
 })
 export class EnrollmentService {
   private http = inject(HttpClient);
+
   private baseUrl = 'http://localhost:5058/api/v2/enrollments';
 
   getAll(): Observable<Enrollment[]> {
     return this.http
       .get<EnrollmentListResponse>(this.baseUrl)
       .pipe(
-        map((response) =>
-          this.toEnrollmentArray(response)
-        )
+        map((response) => this.toEnrollmentArray(response))
       );
   }
 
   approve(id: string): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}/${id}/approve`, {});
+    return this.http.post<void>(
+      `${this.baseUrl}/${id}/approve`,
+      {}
+    );
   }
 
-  private toEnrollmentArray(response: EnrollmentListResponse): Enrollment[] {
+  private toEnrollmentArray(
+    response: EnrollmentListResponse
+  ): Enrollment[] {
     if (Array.isArray(response)) {
       return response;
     }
@@ -49,5 +53,4 @@ export class EnrollmentService {
 
     return candidates.find(Array.isArray) ?? [];
   }
-  
 }

@@ -23,11 +23,11 @@ export const routes: Routes = [
       ),
   },
   {
-  path: "enroll",
-  loadComponent: () =>
-    import("./features/enrollment-form/enrollment-form").then(
-      (m) => m.EnrollmentFormComponent,
-    ),
-},
+    path: "enroll",
+    loadComponent: () =>
+      import("./features/enrollment-form/enrollment-form").then(
+        (m) => m.EnrollmentFormComponent,
+      ),
+  },
   { path: "", redirectTo: "dashboard", pathMatch: "full" },
 ];
