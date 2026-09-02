@@ -35,6 +35,10 @@ export class CourseService {
       .pipe(map((course) => ({ ...this.normalizeCourse(course), links: course.links })));
   }
 
+  delete(id: number) {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`, { withCredentials: true });
+  }
+
   private normalizeCourse(course: ApiCourse): Course {
     const { capacity, maxCapacity, ...rest } = course;
     return {

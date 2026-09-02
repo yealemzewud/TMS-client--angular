@@ -1,33 +1,60 @@
-import { Routes } from "@angular/router";
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+
   {
-    path: "dashboard",
+    path: 'login',
+
     loadComponent: () =>
-      import("./features/instructor-dashboard/instructor-dashboard.component").then(
-        (m) => m.InstructorDashboardComponent,
-      ),
+      import(
+        './features/login/login.component'
+      ).then(
+        m => m.LoginComponent
+      )
   },
+
   {
-    path: "courses/:id",
+    path: 'dashboard',
+
     loadComponent: () =>
-      import("./features/course-detail/course-detail.component").then(
-        (m) => m.CourseDetailComponent,
-      ),
+      import(
+        './features/instructor-dashboard/instructor-dashboard.component'
+      ).then(
+        m => m.InstructorDashboardComponent
+      )
   },
+
   {
-    path: "enrollments",
+    path: 'enroll',
+
     loadComponent: () =>
-      import("./features/enrollment-list/enrollment-list.component").then(
-        (m) => m.EnrollmentListComponent,
-      ),
+      import(
+        './features/enrollment-form/enrollment-form'
+      ).then(
+        m => m.EnrollmentFormComponent
+      )
   },
+
   {
-    path: "enroll",
+    path: 'enrollments',
+
     loadComponent: () =>
-      import("./features/enrollment-form/enrollment-form").then(
-        (m) => m.EnrollmentFormComponent,
-      ),
+      import(
+        './features/enrollment-list/enrollment-list.component'
+      ).then(
+        m => m.EnrollmentListComponent
+      )
   },
-  { path: "", redirectTo: "dashboard", pathMatch: "full" },
+
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+
+  {
+    path: '**',
+    redirectTo: 'login'
+  }
+
 ];

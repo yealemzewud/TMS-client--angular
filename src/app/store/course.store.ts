@@ -5,7 +5,7 @@ import {
   withMethods,
   withState,
 } from "@ngrx/signals";
-import { setAllEntities, withEntities } from "@ngrx/signals/entities";
+import { removeEntity, setAllEntities, withEntities } from "@ngrx/signals/entities";
 import { rxMethod } from "@ngrx/signals/rxjs-interop";
 import { EMPTY, catchError, concatMap, pipe, tap } from "rxjs";
 
@@ -36,5 +36,26 @@ export const CourseStore = signalStore(
         ),
       ),
     ),
+    deleteCourse(id: number) {
+      const previousSnapshot = store.entities();
+
+      patchState(store, removeEntity(id));
+
+      api
+        .delete(id)
+        .pipe(
+          catchError((error: unknown) => {
+            patchState(store, setAllEntities(previousSnapshot));
+            patchState(store, {
+              error:
+                error instanceof Error
+                  ? error.message
+                  : "Cannot delete course: active student enrollments exist.",
+            });
+            return EMPTY;
+          }),
+        )
+        .subscribe();
+    },
   })),
 );
