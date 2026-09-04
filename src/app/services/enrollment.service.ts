@@ -20,7 +20,7 @@ type EnrollmentListResponse =
 })
 export class EnrollmentService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}/enrollments`;
+  private readonly baseUrl = `${environment.enrollmentApiUrl}/enrollments`;
 
   getAll(): Observable<Enrollment[]> {
     return this.http

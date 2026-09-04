@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { authGuard } from './guards/auth.guard';
+
 export const routes: Routes = [
 
   {
@@ -15,6 +17,7 @@ export const routes: Routes = [
 
   {
     path: 'dashboard',
+    canActivate: [authGuard],
 
     loadComponent: () =>
       import(
@@ -26,6 +29,7 @@ export const routes: Routes = [
 
   {
     path: 'enroll',
+    canActivate: [authGuard],
 
     loadComponent: () =>
       import(
@@ -37,6 +41,7 @@ export const routes: Routes = [
 
   {
     path: 'enrollments',
+    canActivate: [authGuard],
 
     loadComponent: () =>
       import(

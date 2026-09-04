@@ -1,11 +1,13 @@
-<header class="app-header">
-	<a class="brand" routerLink="/dashboard" aria-label="TMS Command Center home">
-		<span class="brand-mark">T</span>
-		<span>TMS <small>Command Center</small></span>
-	</a>
-	<nav aria-label="Primary navigation">
-		<a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
-		<a routerLink="/enrollments" routerLinkActive="active">Enrollments</a>
-	</nav>
-</header>
+@if (!isLoginPage()) {
+	<header class="app-header">
+		<a class="brand" routerLink="/dashboard" aria-label="TMS Command Center home">
+			<span class="brand-mark">T</span>
+			<span>TMS <small>Command Center</small></span>
+		</a>
+		<nav aria-label="Primary navigation">
+			<a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+			<a routerLink="/enrollments" routerLinkActive="active">Enrollments</a>
+		</nav>
+	</header>
+}
 <router-outlet />

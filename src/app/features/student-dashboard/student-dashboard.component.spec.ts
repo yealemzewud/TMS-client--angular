@@ -65,7 +65,7 @@ describe('StudentDashboardComponent', () => {
           },
         ],
       });
-    httpTesting.expectOne('/api/v1/enrollments').flush([]);
+    httpTesting.expectOne('/api/v2/enrollments').flush([]);
     await fixture.whenStable();
   });
 
@@ -106,14 +106,14 @@ describe('StudentDashboardComponent', () => {
       enrolledAt: '2026-08-26T09:00:00Z',
     };
     component.enrollmentStore.loadEnrollments();
-    httpTesting.expectOne('/api/v1/enrollments').flush([enrollment]);
+    httpTesting.expectOne('/api/v2/enrollments').flush([enrollment]);
     fixture.detectChanges();
 
     expect(component.enrollmentStore.pendingCount()).toBe(1);
     component.enrollmentStore.approveEnrollment(enrollment.id);
     expect(component.enrollmentStore.pendingCount()).toBe(0);
 
-    const approval = httpTesting.expectOne('/api/v1/enrollments/enrollment-1/approve');
+    const approval = httpTesting.expectOne('/api/v2/enrollments/enrollment-1/approve');
     approval.flush(null);
   });
 

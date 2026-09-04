@@ -23,6 +23,10 @@ import { routes } from './app.routes';
 import {
   credentialsInterceptor
 } from './interceptors/credentials.interceptor';
+import {
+  errorInterceptor
+} from './interceptors/error.interceptor';
+import { authInterceptor } from './services/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
 
@@ -38,7 +42,9 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
 
       withInterceptors([
-        credentialsInterceptor
+        credentialsInterceptor,
+        errorInterceptor,
+        authInterceptor
       ]),
 
       withXsrfConfiguration({

@@ -1,6 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable, tap } from 'rxjs';
+
+import { environment } from '../../environments/environment';
 
 export interface TmsUser {
   displayName: string;
@@ -15,6 +17,7 @@ export interface LoginRequest {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${environment.authApiUrl}/auth`;
   readonly currentUser = signal<TmsUser | null>(null);
 
   hasRole(role: string): boolean {
@@ -22,13 +25,19 @@ export class AuthService {
     return user?.role === role || user?.role === 'Admin';
   }
 
+  restoreSession(): Observable<TmsUser> {
+    return this.http
+      .get<TmsUser>(`${this.baseUrl}/me`, { withCredentials: true })
+      .pipe(tap((user) => this.currentUser.set(user)));
+  }
+
   async login(credentials: LoginRequest): Promise<void> {
     await firstValueFrom(
-      this.http.post<void>('/api/auth/login', credentials, { withCredentials: true }),
+      this.http.post<void>(`${this.baseUrl}/login`, credentials, { withCredentials: true }),
     );
 
     const user = await firstValueFrom(
-      this.http.get<TmsUser>('/api/auth/me', { withCredentials: true }),
+      this.http.get<TmsUser>(`${this.baseUrl}/me`, { withCredentials: true }),
     );
 
     this.currentUser.set(user);

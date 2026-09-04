@@ -25,7 +25,7 @@ describe('EnrollmentService', () => {
       service.getAll().subscribe({ next: resolve, error: reject });
     });
 
-    const request = httpTesting.expectOne('/api/v1/enrollments');
+    const request = httpTesting.expectOne('/api/v2/enrollments');
     request.flush([
       {
         id: 'enrollment-1',
@@ -56,7 +56,7 @@ describe('EnrollmentService', () => {
       service.getAll().subscribe({ next: resolve, error: reject });
     });
 
-    const request = httpTesting.expectOne('/api/v1/enrollments');
+    const request = httpTesting.expectOne('/api/v2/enrollments');
     request.flush(null, { status: 204, statusText: 'No Content' });
 
     await expect(enrollmentsPromise).resolves.toEqual([]);
